@@ -15,6 +15,9 @@ import BillyVO6 from "../Asset/Billy voice line/BillyVOYOUS6.mp3";
 import BillyVO7 from "../Asset/Billy voice line/BillyVOYOUS7.mp3";
 import BillyVO8 from "../Asset/Billy voice line/BillyVOYOUS8.mp3";
 import BillyVO9 from "../Asset/Billy voice line/BillyVOYOUS9.mp3";
+import MoucheBzzz from "../Asset/flySound/Mouche BZZZZ.mp3";
+import ClapMouche from "../Asset/flySound/Calp mouche.mp3";
+import AieMouche from "../Asset/flySound/Aie de la mouche.mp3";
 
 const BILLY_SOUNDS = [BillyVO1, BillyVO2, BillyVO3, BillyVO4, BillyVO5, BillyVO6, BillyVO7, BillyVO8, BillyVO9];
 
@@ -38,6 +41,7 @@ const Main = () => {
   const velRef = useRef({ x: SPEED, y: SPEED });
   const videoRef = useRef(null);
   const rafRef = useRef(null);
+  const buzzRef = useRef(null);
 
   // Billy sounds
   const billyIndexRef = useRef(0);
@@ -65,6 +69,24 @@ const Main = () => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  // Bourdonnement en boucle tant que la mouche est affichée
+  useEffect(() => {
+      if (!showFlier) return;
+
+      const buzz = new Audio(MoucheBzzz);
+      buzz.loop = true;
+      buzz.volume = 0.5;
+      buzz.play().catch(() => {});
+      buzzRef.current = buzz;
+
+      // Quand la mouche disparaît (clic, reset...), on coupe le son
+      return () => {
+        buzz.pause();
+        buzz.currentTime = 0;
+        buzzRef.current = null;
+      };
+    }, [showFlier]);
 
   useEffect(() => {
     if (!showFlier) {
@@ -151,6 +173,18 @@ const Main = () => {
   };
 
   const handleFlierClick = () => {
+    // Coupe le bourdonnement tout de suite
+    if (buzzRef.current) {
+      buzzRef.current.pause();
+      buzzRef.current.currentTime = 0;
+    }
+
+    const clap = new Audio(ClapMouche);
+    clap.onended = () => {
+      new Audio(AieMouche).play().catch(() => {});
+    };
+    clap.play().catch(() => {});
+
     setShowFlier(false);
   };
 
