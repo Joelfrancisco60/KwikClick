@@ -148,6 +148,8 @@ const Main = () => {
     const currentThreshold = Math.floor(score / 100);
     const scoreIncreased = score > prevScoreRef.current;
 
+    if (!scoreIncreased) lastThresholdRef.current = currentThreshold;
+
     if (scoreIncreased && currentThreshold > lastThresholdRef.current) {
       lastThresholdRef.current = currentThreshold;
       posRef.current = {
