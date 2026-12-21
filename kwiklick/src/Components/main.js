@@ -3,6 +3,7 @@ import Clicker from "./Clicker/index";
 import FondScore from "../Asset/fondScore.png";
 import FlyingVideo from "../Asset/mouchee_VP9.webm";
 import Shop from "./Shop/index";
+import { jouerSon, getVolume, setVolumeGlobal } from "./audio";
 import "./styles.sass";
 
 // Import des sons
@@ -31,9 +32,23 @@ const Main = () => {
     return saveScore ? Number(saveScore) : 0;
   });
   const [scoreSize, setScoreSize] = useState(30);
-  const [nClickpPerClick, setNClickpPerClick] = useState(1);
-  const [resetShop, setResetShop] = useState(false);
+  const [nClickpPerClick, setNClickpPerClick] = useState(() => {
+    const saved = localStorage.getItem("nClicks");
+    if (saved !== null) return Number(saved);
+
+    // Pas encore de sauvegarde : on retrouve le bonus à partir des achats du shop
+    if (localStorage.getItem("buy100K") === "false") return 10;
+    if (localStorage.getItem("buy5K") === "false") return 4;
+    if (localStorage.getItem("buy100") === "false") return 2;
+    return 1;
+  });
+
+  // Sauvegarde le bonus à chaque achat
+  useEffect(() => {
+    localStorage.setItem("nClicks", nClickpPerClick);
+  }, [nClickpPerClick]);
   const [showFlier, setShowFlier] = useState(false);
+  const [volume, setVolume] = useState(getVolume);
 
   const lastThresholdRef = useRef(Math.floor(score / 100));
   const prevScoreRef = useRef(score);
@@ -58,9 +73,7 @@ const Main = () => {
         currentAudioRef.current.currentTime = 0;
       }
 
-      const audio = new Audio(BILLY_SOUNDS[billyIndexRef.current]);
-      currentAudioRef.current = audio;
-      audio.play();
+      currentAudioRef.current = jouerSon(BILLY_SOUNDS[billyIndexRef.current]);
 
       // Passe au son suivant (boucle de 0 à 8)
       billyIndexRef.current = (billyIndexRef.current + 1) % BILLY_SOUNDS.length;
@@ -72,22 +85,20 @@ const Main = () => {
 
   // Bourdonnement en boucle tant que la mouche est affichée
   useEffect(() => {
-      if (!showFlier) return;
+    if (!showFlier) return;
 
-      const buzz = new Audio(MoucheBzzz);
-      buzz.loop = true;
-      buzz.volume = 0.5;
-      buzz.play().catch(() => {});
-      buzzRef.current = buzz;
+    const buzz = jouerSon(MoucheBzzz, { volume: 0.5, loop: true });
+    buzzRef.current = buzz;
 
-      // Quand la mouche disparaît (clic, reset...), on coupe le son
-      return () => {
-        buzz.pause();
-        buzz.currentTime = 0;
-        buzzRef.current = null;
-      };
-    }, [showFlier]);
+    // Quand la mouche disparaît, on coupe le son
+    return () => {
+      buzz.pause();
+      buzz.currentTime = 0;
+      buzzRef.current = null;
+    };
+  }, [showFlier]);
 
+  // Déplacement de la mouche
   useEffect(() => {
     if (!showFlier) {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -129,6 +140,7 @@ const Main = () => {
     return () => cancelAnimationFrame(rafRef.current);
   }, [showFlier]);
 
+  // Sauvegarde du score + apparition de la mouche tous les 100
   useEffect(() => {
     localStorage.setItem("score", score);
     if (score >= 1000000) setScoreSize(20);
@@ -162,16 +174,6 @@ const Main = () => {
     setScore((prevScore) => prevScore - item);
   };
 
-  const resetAll = () => {
-    setNClickpPerClick(1);
-    setResetShop(true);
-    lastThresholdRef.current = 0;
-    setShowFlier(false);
-    localStorage.removeItem("buy100");
-    localStorage.removeItem("buy10K");
-    localStorage.removeItem("buy1M");
-  };
-
   const handleFlierClick = () => {
     // Coupe le bourdonnement tout de suite
     if (buzzRef.current) {
@@ -179,13 +181,16 @@ const Main = () => {
       buzzRef.current.currentTime = 0;
     }
 
-    const clap = new Audio(ClapMouche);
-    clap.onended = () => {
-      new Audio(AieMouche).play().catch(() => {});
-    };
-    clap.play().catch(() => {});
+    const clap = jouerSon(ClapMouche);
+    clap.onended = () => jouerSon(AieMouche);
 
     setShowFlier(false);
+  };
+
+  const changerVolume = (e) => {
+    const v = Number(e.target.value);
+    setVolume(v);
+    setVolumeGlobal(v);
   };
 
   return (
@@ -215,19 +220,26 @@ const Main = () => {
             setNumberClicks={setNClickpPerClick}
             score={score}
             buyClicks={buyClicks}
-            resetShop={resetShop}
-            setResetShop={setResetShop}
           />
-        </div>
-        <div className="ShopElements" onClick={resetAll}>
-          <button>reset</button>
         </div>
         <div className="clicker">
           <Clicker Click={click} />
         </div>
-        <div className="score">
-          <img src={FondScore} alt="fond score" />
-          <span style={{ fontSize: scoreSize }}>{score} $</span>
+        <div className="scoreZone">
+          <input
+            type="range"
+            className="volumeSlider"
+            min="0"
+            max="1"
+            step="0.01"
+            value={volume}
+            onChange={changerVolume}
+            aria-label="Volume"
+          />
+          <div className="score">
+            <img src={FondScore} alt="fond score" />
+            <span style={{ fontSize: scoreSize }}>{score} $</span>
+          </div>
         </div>
       </div>
     </div>

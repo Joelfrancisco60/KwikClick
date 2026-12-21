@@ -27,11 +27,28 @@
         justify-content: center
         align-items: flex-end
 
+    .scoreZone
+        display: flex
+        align-items: center
+        gap: 10px
+        margin: 10px
+
+    .volumeSlider
+        height: 90px
+        width: 40px
+        writing-mode: vertical-lr
+        direction: rtl
+        accent-color: #fd4858
+        pointer-events: all
+        &:hover
+            cursor: url('../Asset/Cursor/curseur2.png'), auto
+        &:active
+            cursor: url('../Asset/Cursor/curseur3.png'), auto
+
     .score
         position: relative
         display: inline-block
         line-height: 0
-        margin: 10px
         box-sizing: border-box
         overflow: hidden
 

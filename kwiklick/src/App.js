@@ -1,7 +1,13 @@
 import { useEffect, useRef } from "react";
 import Main from "./Components/main";
 import video from "./Asset/VideoFondKwiKlick.mp4";
+import { enregistrerMedia } from "./Components/audio";
 import "./App.sass";
+
+const VOLUME_VIDEO = 1; // volume de base de la vidéo (0.4 = plus discrète que les effets)
+
+// Événements que le navigateur accepte comme « vraie » interaction pour activer le son
+const EVENTS = ["pointerdown", "keydown", "touchend"];
 
 function App() {
   const videoRef = useRef(null);
@@ -10,28 +16,33 @@ function App() {
     const vid = videoRef.current;
     if (!vid) return;
 
+    // Le slider de volume pilote aussi cette vidéo
+    const retirer = enregistrerMedia(vid, VOLUME_VIDEO);
+
     vid.muted = true;
     vid.play().catch(() => {
       console.debug("Autoplay bloqué : attente interaction.");
     });
 
-    const enableSound = () => {
-      vid.muted = false;
-      vid.play().catch(() => console.debug("Lecture avec son encore bloquée."));
-
-      ["click", "keydown", "touchstart", "mousemove"].forEach((ev) =>
-        window.removeEventListener(ev, enableSound)
-      );
+    const retirerEcouteurs = () => {
+      EVENTS.forEach((ev) => window.removeEventListener(ev, enableSound));
     };
 
-    ["click", "keydown", "touchstart", "mousemove"].forEach((ev) =>
-      window.addEventListener(ev, enableSound, { once: true })
-    );
+    const enableSound = () => {
+      vid.muted = false;
+      vid.play()
+        .then(retirerEcouteurs) // le son marche : on arrête d'écouter
+        .catch(() => {
+          vid.muted = true; // encore bloqué : on réessaiera à la prochaine interaction
+          console.debug("Lecture avec son encore bloquée.");
+        });
+    };
+
+    EVENTS.forEach((ev) => window.addEventListener(ev, enableSound));
 
     return () => {
-      ["click", "keydown", "touchstart", "mousemove"].forEach((ev) =>
-        window.removeEventListener(ev, enableSound)
-      );
+      retirerEcouteurs();
+      retirer();
     };
   }, []);
 

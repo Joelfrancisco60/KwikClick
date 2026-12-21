@@ -4,6 +4,7 @@ import teteContante from "../../Asset/Clicker/tete 1.png"
 import teteEnerver from "../../Asset/Clicker/tete 2.png"
 import ouilleImg from "../../Asset/Clicker/Ouille.png"
 import ouilleSon from "../../Asset/Clicker/clickerSound/Ouille son.mp3"
+import { jouerSon } from "../audio"
 import "./styles.sass"
 
 const NB_OUILLES_PER_CLIC = 1
@@ -38,15 +39,9 @@ const Clicker = (props) => {
         setOuilles(prev => prev.filter(o => o.id !== id))
     }
 
-    const jouerSon = () => {
-        const son = new Audio(ouilleSon)
-        son.volume = 0.6 // entre 0 et 1
-        son.play().catch(() => {}) // évite une erreur si le navigateur bloque le son
-    }
-
     const clickTete = (e) => {
         props.Click()
-        jouerSon()
+        jouerSon(ouilleSon, { volume: 0.6 })
         creerOuilles(e.clientX, e.clientY)
 
         setContant(false)

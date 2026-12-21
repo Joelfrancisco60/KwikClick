@@ -30,21 +30,12 @@ const PriceText = ({ text }) => (
 
 const Shop = (props) => {
   const [buy100, setBuy100] = useState(() => JSON.parse(localStorage.getItem("buy100")) ?? true);
-  const [buy10K, setBuy10K] = useState(() => JSON.parse(localStorage.getItem("buy10K")) ?? true);
-  const [buy1M, setBuy1M] = useState(() => JSON.parse(localStorage.getItem("buy1M")) ?? true);
+  const [buy5K, setbuy5K] = useState(() => JSON.parse(localStorage.getItem("buy5K")) ?? true);
+  const [buy100K, setbuy100K] = useState(() => JSON.parse(localStorage.getItem("buy100K")) ?? true);
 
   useEffect(() => { localStorage.setItem("buy100", JSON.stringify(buy100)); }, [buy100]);
-  useEffect(() => { localStorage.setItem("buy10K", JSON.stringify(buy10K)); }, [buy10K]);
-  useEffect(() => { localStorage.setItem("buy1M", JSON.stringify(buy1M)); }, [buy1M]);
-
-  useEffect(() => {
-    if (props.resetShop) {
-      setBuy100(true);
-      setBuy10K(true);
-      setBuy1M(true);
-      props.setResetShop(false);
-    }
-  }, [props.resetShop]);
+  useEffect(() => { localStorage.setItem("buy5K", JSON.stringify(buy5K)); }, [buy5K]);
+  useEffect(() => { localStorage.setItem("buy100K", JSON.stringify(buy100K)); }, [buy100K]);
 
   const buy = (clicks) => {
     if (clicks === 2 && props.score >= 100) {
@@ -52,20 +43,20 @@ const Shop = (props) => {
       props.buyClicks(100)
       props.setNumberClicks(clicks);
     } 
-    else if (clicks === 4 && props.score >= 10000) {
-      setBuy10K(false);
+    else if (clicks === 4 && props.score >= 5000) {
+      setbuy5K(false);
       setBuy100(false);
-      props.buyClicks(10000)
+      props.buyClicks(5000)
       props.setNumberClicks(clicks);
     } 
-    else if (clicks === 10 && props.score >= 1000000) {
-      setBuy1M(false);
-      setBuy10K(false);
+    else if (clicks === 10 && props.score >= 100000) {
+      setbuy100K(false);
+      setbuy5K(false);
       setBuy100(false);
-      props.buyClicks(1000000)
+      props.buyClicks(100000)
       props.setNumberClicks(clicks);
     }
-  };
+  }
 
   return (
     <div className="ShopDiv">
@@ -95,7 +86,7 @@ const Shop = (props) => {
       )}
 
       {/* --- Palier 10K --- */}
-      {buy10K ? (
+      {buy5K ? (
         <div className="ShopElements" onClick={() => buy(4)}>
           <div className="multiplyBackground">
             <img src={ShopCadre} alt="cadre boutique" />
@@ -103,7 +94,7 @@ const Shop = (props) => {
           </div>
           <div className="Price">
             <img src={ShopPrice} alt="cadre du prix" />
-            <PriceText text="10K $" />
+            <PriceText text="5K $" />
           </div>
         </div>
       ) : (
@@ -114,13 +105,13 @@ const Shop = (props) => {
           </div>
           <div className="Price">
             <img src={ShopPriceGris} alt="cadre du prix" />
-            <PriceText text="10K $" />
+            <PriceText text="5K $" />
           </div>
         </div>
       )}
 
       {/* --- Palier 1M --- */}
-      {buy1M ? (
+      {buy100K ? (
         <div className="ShopElements" onClick={() => buy(10)}>
           <div className="multiplyBackground">
             <img src={ShopCadre} alt="cadre boutique" />
@@ -128,7 +119,7 @@ const Shop = (props) => {
           </div>
           <div className="Price">
             <img src={ShopPrice} alt="cadre du prix" />
-            <PriceText text="1M $" />
+            <PriceText text="100K $" />
           </div>
         </div>
       ) : (
@@ -139,7 +130,7 @@ const Shop = (props) => {
           </div>
           <div className="Price">
             <img src={ShopPriceGris} alt="cadre du prix" />
-            <PriceText text="1M $" />
+            <PriceText text="100K $" />
           </div>
         </div>
       )}
