@@ -24,12 +24,17 @@
         .teteContante
             position: absolute
             top: -80%
-            left: 66%
+            left: 67%
             transform: translateX(-50%)
             width: 400px
             @media screen and (min-width: 2560px)
-                width: 510px
-
+                width: 570px
+                top: -58%
+                left: 67%
+            @media screen and (max-width: 1366px)
+                width: 290px
+                top: -90%
+                left: 82%
             &.floating
                 animation: floatU 2s ease-in-out infinite
 
@@ -38,6 +43,8 @@
 
         .corp
             width: 100%
+            @media screen and (max-width: 1366px)
+                width: 120%
 
     @keyframes floatU
         0%
