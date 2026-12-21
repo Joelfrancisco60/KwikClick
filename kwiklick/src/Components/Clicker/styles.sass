@@ -23,10 +23,10 @@
 
         .teteContante
             position: absolute
-            top: -48%
+            top: -80%
             left: 66%
             transform: translateX(-50%)
-            width: 270px
+            width: 400px
             @media screen and (min-width: 2560px)
                 width: 510px
 
@@ -54,3 +54,23 @@
             transform: translateX(-50%) translateY(110px)
         100%
             transform: translateX(-50%) translateY(10px)
+
+    .ouille
+        position: fixed
+        pointer-events: none
+        user-select: none
+        z-index: 1000
+        transform: translate(-50%, -50%)
+        animation-name: ouilleVole
+        animation-timing-function: ease-out
+        animation-fill-mode: forwards
+
+    @keyframes ouilleVole
+        0%
+            opacity: 1
+            transform: translate(-50%, -50%) scale(0.3) rotate(0deg)
+        25%
+            opacity: 1
+        100%
+            opacity: 0
+            transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot))
