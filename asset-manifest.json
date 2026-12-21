@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/KwikClick/static/css/main.2e6d0a60.css",
-    "main.js": "/KwikClick/static/js/main.c7dfc925.js",
+    "main.css": "/KwikClick/static/css/main.efe67e98.css",
+    "main.js": "/KwikClick/static/js/main.66b72d3a.js",
     "static/js/453.05991f89.chunk.js": "/KwikClick/static/js/453.05991f89.chunk.js",
     "static/media/VideoFondKwiKlick.mp4": "/KwikClick/static/media/VideoFondKwiKlick.11179fc16fefc10bb380.mp4",
     "static/media/mouchee_VP9.webm": "/KwikClick/static/media/mouchee_VP9.ad1fe15100a8c59058a6.webm",
@@ -25,12 +25,12 @@
     "static/media/Calp mouche.mp3": "/KwikClick/static/media/Calp mouche.18d7e7a208a3776e4e2e.mp3",
     "static/media/fondScore.png": "/KwikClick/static/media/fondScore.4236122e8442eac0b4f1.png",
     "index.html": "/KwikClick/index.html",
-    "main.2e6d0a60.css.map": "/KwikClick/static/css/main.2e6d0a60.css.map",
-    "main.c7dfc925.js.map": "/KwikClick/static/js/main.c7dfc925.js.map",
+    "main.efe67e98.css.map": "/KwikClick/static/css/main.efe67e98.css.map",
+    "main.66b72d3a.js.map": "/KwikClick/static/js/main.66b72d3a.js.map",
     "453.05991f89.chunk.js.map": "/KwikClick/static/js/453.05991f89.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.2e6d0a60.css",
-    "static/js/main.c7dfc925.js"
+    "static/css/main.efe67e98.css",
+    "static/js/main.66b72d3a.js"
   ]
 }
