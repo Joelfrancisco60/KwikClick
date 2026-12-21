@@ -1,21 +1,36 @@
 {
   "files": {
-    "main.css": "/KwikClick/static/css/main.bd077612.css",
-    "main.js": "/KwikClick/static/js/main.f4b853b9.js",
+    "main.css": "/KwikClick/static/css/main.2385c535.css",
+    "main.js": "/KwikClick/static/js/main.68dcc0cc.js",
     "static/js/453.05991f89.chunk.js": "/KwikClick/static/js/453.05991f89.chunk.js",
     "static/media/VideoFondKwiKlick.mp4": "/KwikClick/static/media/VideoFondKwiKlick.11179fc16fefc10bb380.mp4",
+    "static/media/mouchee_VP9.webm": "/KwikClick/static/media/mouchee_VP9.ad1fe15100a8c59058a6.webm",
     "static/media/corps.png": "/KwikClick/static/media/corps.0560fc32e79a6142740e.png",
+    "static/media/Mouche BZZZZ.mp3": "/KwikClick/static/media/Mouche BZZZZ.065c7ad7826656460b55.mp3",
     "static/media/tete 2.png": "/KwikClick/static/media/tete 2.082e381f65bfbbb36343.png",
     "static/media/tete 1.png": "/KwikClick/static/media/tete 1.5645c7369d8073058eb2.png",
+    "static/media/BillyVOYOUS2.mp3": "/KwikClick/static/media/BillyVOYOUS2.0c59a03c7880a26ef92a.mp3",
+    "static/media/BillyVOYOUS9.mp3": "/KwikClick/static/media/BillyVOYOUS9.2a74d8857b1724ba0854.mp3",
+    "static/media/BillyVOYOUS1.mp3": "/KwikClick/static/media/BillyVOYOUS1.141ef8fc827f48a774f8.mp3",
+    "static/media/BillyVOYOUS4.mp3": "/KwikClick/static/media/BillyVOYOUS4.1dd2fc82382d716bb943.mp3",
+    "static/media/BillyVOYOUS3.mp3": "/KwikClick/static/media/BillyVOYOUS3.386ca9ad3a619985a03b.mp3",
+    "static/media/BillyVOYOUS8.mp3": "/KwikClick/static/media/BillyVOYOUS8.46c452f696821d30cf56.mp3",
+    "static/media/BillyVOYOUS6.mp3": "/KwikClick/static/media/BillyVOYOUS6.996ec07dcd95f3e9143f.mp3",
+    "static/media/BillyVOYOUS5.mp3": "/KwikClick/static/media/BillyVOYOUS5.2cba1eed54045943460a.mp3",
+    "static/media/BillyVOYOUS7.mp3": "/KwikClick/static/media/BillyVOYOUS7.b92ed91af1529aecb724.mp3",
     "static/media/Jore.ttf": "/KwikClick/static/media/Jore.2d217e978ece3258642b.ttf",
+    "static/media/Ouille.png": "/KwikClick/static/media/Ouille.82b695bb37b97c2fc074.png",
+    "static/media/Aie de la mouche.mp3": "/KwikClick/static/media/Aie de la mouche.8392bbca0cf27aba2ee7.mp3",
+    "static/media/Ouille son.mp3": "/KwikClick/static/media/Ouille son.d618b0886fdd25beaa50.mp3",
+    "static/media/Calp mouche.mp3": "/KwikClick/static/media/Calp mouche.18d7e7a208a3776e4e2e.mp3",
     "static/media/fondScore.png": "/KwikClick/static/media/fondScore.4236122e8442eac0b4f1.png",
     "index.html": "/KwikClick/index.html",
-    "main.bd077612.css.map": "/KwikClick/static/css/main.bd077612.css.map",
-    "main.f4b853b9.js.map": "/KwikClick/static/js/main.f4b853b9.js.map",
+    "main.2385c535.css.map": "/KwikClick/static/css/main.2385c535.css.map",
+    "main.68dcc0cc.js.map": "/KwikClick/static/js/main.68dcc0cc.js.map",
     "453.05991f89.chunk.js.map": "/KwikClick/static/js/453.05991f89.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.bd077612.css",
-    "static/js/main.f4b853b9.js"
+    "static/css/main.2385c535.css",
+    "static/js/main.68dcc0cc.js"
   ]
 }
