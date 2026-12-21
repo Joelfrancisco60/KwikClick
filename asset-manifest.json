@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/KwikClick/static/css/main.2385c535.css",
+    "main.css": "/KwikClick/static/css/main.5618fa49.css",
     "main.js": "/KwikClick/static/js/main.68dcc0cc.js",
     "static/js/453.05991f89.chunk.js": "/KwikClick/static/js/453.05991f89.chunk.js",
     "static/media/VideoFondKwiKlick.mp4": "/KwikClick/static/media/VideoFondKwiKlick.11179fc16fefc10bb380.mp4",
@@ -25,12 +25,12 @@
     "static/media/Calp mouche.mp3": "/KwikClick/static/media/Calp mouche.18d7e7a208a3776e4e2e.mp3",
     "static/media/fondScore.png": "/KwikClick/static/media/fondScore.4236122e8442eac0b4f1.png",
     "index.html": "/KwikClick/index.html",
-    "main.2385c535.css.map": "/KwikClick/static/css/main.2385c535.css.map",
+    "main.5618fa49.css.map": "/KwikClick/static/css/main.5618fa49.css.map",
     "main.68dcc0cc.js.map": "/KwikClick/static/js/main.68dcc0cc.js.map",
     "453.05991f89.chunk.js.map": "/KwikClick/static/js/453.05991f89.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.2385c535.css",
+    "static/css/main.5618fa49.css",
     "static/js/main.68dcc0cc.js"
   ]
 }
