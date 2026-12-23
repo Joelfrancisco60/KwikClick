@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/KwikClick/static/css/main.efe67e98.css",
-    "main.js": "/KwikClick/static/js/main.89a9b716.js",
+    "main.js": "/KwikClick/static/js/main.38d0f739.js",
     "static/js/453.05991f89.chunk.js": "/KwikClick/static/js/453.05991f89.chunk.js",
     "static/media/VideoFondKwiKlick.mp4": "/KwikClick/static/media/VideoFondKwiKlick.11179fc16fefc10bb380.mp4",
     "static/media/mouchee_VP9.webm": "/KwikClick/static/media/mouchee_VP9.ad1fe15100a8c59058a6.webm",
@@ -26,11 +26,11 @@
     "static/media/fondScore.png": "/KwikClick/static/media/fondScore.4236122e8442eac0b4f1.png",
     "index.html": "/KwikClick/index.html",
     "main.efe67e98.css.map": "/KwikClick/static/css/main.efe67e98.css.map",
-    "main.89a9b716.js.map": "/KwikClick/static/js/main.89a9b716.js.map",
+    "main.38d0f739.js.map": "/KwikClick/static/js/main.38d0f739.js.map",
     "453.05991f89.chunk.js.map": "/KwikClick/static/js/453.05991f89.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.efe67e98.css",
-    "static/js/main.89a9b716.js"
+    "static/js/main.38d0f739.js"
   ]
 }
