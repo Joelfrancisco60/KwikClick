@@ -25,6 +25,7 @@ const BILLY_SOUNDS = [BillyVO1, BillyVO2, BillyVO3, BillyVO4, BillyVO5, BillyVO6
 const VIDEO_WIDTH = 400;
 const VIDEO_HEIGHT = 300;
 const SPEED = 4;
+const CLICS_AVANT_MOUCHE = 100; // la mouche arrive tous les 100 clics
 
 const Main = () => {
   const [score, setScore] = useState(() => {
@@ -42,16 +43,10 @@ const Main = () => {
     if (localStorage.getItem("buy100") === "false") return 2;
     return 1;
   });
-
-  // Sauvegarde le bonus à chaque achat
-  useEffect(() => {
-    localStorage.setItem("nClicks", nClickpPerClick);
-  }, [nClickpPerClick]);
   const [showFlier, setShowFlier] = useState(false);
   const [volume, setVolume] = useState(getVolume);
 
-  const lastThresholdRef = useRef(Math.floor(score / 100));
-  const prevScoreRef = useRef(score);
+  const nbClicsRef = useRef(Number(localStorage.getItem("nbClics")) || 0);
   const posRef = useRef({ x: 100, y: 100 });
   const velRef = useRef({ x: SPEED, y: SPEED });
   const videoRef = useRef(null);
@@ -61,6 +56,17 @@ const Main = () => {
   // Billy sounds
   const billyIndexRef = useRef(0);
   const currentAudioRef = useRef(null);
+
+  // Sauvegarde le bonus à chaque achat
+  useEffect(() => {
+    localStorage.setItem("nClicks", nClickpPerClick);
+  }, [nClickpPerClick]);
+
+  // Sauvegarde du score
+  useEffect(() => {
+    localStorage.setItem("score", score);
+    if (score >= 1000000) setScoreSize(20);
+  }, [score]);
 
   // Touche B → joue le son suivant
   useEffect(() => {
@@ -140,36 +146,27 @@ const Main = () => {
     return () => cancelAnimationFrame(rafRef.current);
   }, [showFlier]);
 
-  // Sauvegarde du score + apparition de la mouche tous les 100
-  useEffect(() => {
-    localStorage.setItem("score", score);
-    if (score >= 1000000) setScoreSize(20);
-
-    const currentThreshold = Math.floor(score / 100);
-    const scoreIncreased = score > prevScoreRef.current;
-
-    if (!scoreIncreased) lastThresholdRef.current = currentThreshold;
-
-    if (scoreIncreased && currentThreshold > lastThresholdRef.current) {
-      lastThresholdRef.current = currentThreshold;
-      posRef.current = {
-        x: Math.random() * (window.innerWidth - VIDEO_WIDTH),
-        y: Math.random() * (window.innerHeight - VIDEO_HEIGHT),
-      };
-      const angle = Math.random() * Math.PI * 2;
-      velRef.current = {
-        x: Math.cos(angle) * SPEED,
-        y: Math.sin(angle) * SPEED,
-      };
-      setShowFlier(true);
-    }
-
-    prevScoreRef.current = score;
-  }, [score]);
+  const lancerMouche = () => {
+    posRef.current = {
+      x: Math.random() * (window.innerWidth - VIDEO_WIDTH),
+      y: Math.random() * (window.innerHeight - VIDEO_HEIGHT),
+    };
+    const angle = Math.random() * Math.PI * 2;
+    velRef.current = {
+      x: Math.cos(angle) * SPEED,
+      y: Math.sin(angle) * SPEED,
+    };
+    setShowFlier(true);
+  };
 
   const click = () => {
     if (showFlier) return;
     setScore((prevScore) => prevScore + nClickpPerClick);
+
+    // Compte les clics, et lance la mouche tous les 100 clics
+    nbClicsRef.current += 1;
+    localStorage.setItem("nbClics", nbClicsRef.current);
+    if (nbClicsRef.current % CLICS_AVANT_MOUCHE === 0) lancerMouche();
   };
 
   const buyClicks = (item) => {
